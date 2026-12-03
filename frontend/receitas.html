@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Lanchonete - Receitas</title>
+
+    <link rel="stylesheet" href="/receitas.css" />
+    <script src="/receitas.js" defer></script>
+  </head>
+
+  <body>
+    <main class="painel">
+      <!-- Cabeçalho da página de receitas. -->
+      <header class="cabecalho">
+        <img src="/img/logo.svg" alt="Logo da lanchonete" />
+
+        <div>
+          <h1>Receitas da Lanchonete</h1>
+          <p>Descubra novas receitas e ingredientes.</p>
+        </div>
+
+        <a href="/" class="botao-voltar"> Voltar </a>
+      </header>
+
+      <!-- Formulário de pesquisa. -->
+      <section class="pesquisa">
+        <form id="formReceitas">
+          <label for="nomeReceita"> Qual receita deseja encontrar? </label>
+
+          <div class="campo-pesquisa">
+            <input
+              type="text"
+              id="nomeReceita"
+              placeholder="Ex.: Chicken, Pasta, Pizza..."
+              maxlength="100"
+              required
+            />
+
+            <button type="submit" id="botaoPesquisar">Buscar receitas</button>
+          </div>
+        </form>
+
+        <p id="mensagemReceitas" role="status" aria-live="polite">
+          Digite o nome de uma receita para começar.
+        </p>
+      </section>
+
+      <!-- Receitas retornadas pela API. -->
+      <section
+        id="listaReceitas"
+        class="lista-receitas"
+        aria-label="Resultados da pesquisa"
+      ></section>
+
+      <footer>
+        Receitas disponibilizadas pela
+        <a
+          href="https://www.themealdb.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          TheMealDB
+        </a>
+      </footer>
+    </main>
+  </body>
+</html>

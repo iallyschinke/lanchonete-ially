@@ -1,0 +1,238 @@
+/* Configuração das cores da aplicação. */
+:root {
+  --wine: #791914;
+  --cream: #fff0db;
+  --yellow: #ffbb10;
+  --beige: #f9d7a5;
+  --white: #fff9ed;
+}
+
+/* Configurações gerais. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--wine);
+  color: var(--wine);
+  font-family: Arial, sans-serif;
+}
+
+.painel {
+  max-width: 1400px;
+  min-height: calc(100vh - 48px);
+  margin: auto;
+  background: var(--cream);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+/* Cabeçalho da página. */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 26px;
+  background: var(--white);
+  border-bottom: 2px solid var(--beige);
+}
+
+.cabecalho img {
+  width: 75px;
+}
+
+.cabecalho h1 {
+  margin: 0 0 8px;
+}
+
+.cabecalho p {
+  margin: 0;
+}
+
+.botao-voltar {
+  margin-left: auto;
+  padding: 12px 22px;
+  color: var(--cream);
+  background: var(--wine);
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+/* Área de pesquisa. */
+.pesquisa {
+  padding: 28px;
+}
+
+.pesquisa label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.campo-pesquisa {
+  display: flex;
+  gap: 12px;
+}
+
+.campo-pesquisa input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 2px solid #c9a58d;
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 16px;
+  color: var(--wine);
+  outline: none;
+}
+
+.campo-pesquisa input:focus {
+  border-color: var(--wine);
+}
+
+/* Botões da página. */
+button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--wine);
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover,
+.botao-voltar:hover {
+  background: #a82620;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Mensagens da pesquisa. */
+#mensagemReceitas {
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#mensagemReceitas.erro {
+  color: #b42318;
+}
+
+/* Organização dos cartões de receitas. */
+.lista-receitas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 0 28px 28px;
+}
+
+/* Cartão individual da receita. */
+.receita {
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px #79191412;
+  transition: transform 0.25s;
+}
+
+.receita:hover {
+  transform: translateY(-4px);
+}
+
+.receita img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.conteudo-receita {
+  padding: 20px;
+}
+
+.conteudo-receita h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.categoria {
+  color: #835b43;
+  font-size: 13px;
+}
+
+.ingredientes {
+  padding-left: 20px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* Modo de preparo expansível. */
+details {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--beige);
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+details p {
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+footer {
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer a {
+  color: var(--wine);
+}
+
+/* Responsividade para dispositivos menores. */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .cabecalho {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .cabecalho h1 {
+    font-size: 23px;
+  }
+
+  .campo-pesquisa {
+    flex-direction: column;
+  }
+
+  .lista-receitas {
+    grid-template-columns: 1fr;
+    padding: 0 18px 18px;
+  }
+
+  .pesquisa {
+    padding: 18px;
+  }
+
+  .botao-voltar {
+    margin-left: 0;
+  }
+}

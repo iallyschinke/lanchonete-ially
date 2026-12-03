@@ -1,0 +1,33 @@
+# Dependências do Node.js
+node_modules/
+
+# Variáveis de ambiente e informações sensíveis
+.env
+.env.*
+!.env.example
+
+# Arquivos de logs
+*.log
+logs/
+npm-debug.log*
+
+# Arquivos temporários
+*.tmp
+*.temp
+.cache/
+
+# Configurações locais dos editores
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Cobertura de testes
+coverage/
+
+# Arquivos compactados
+*.zip
+*.rar

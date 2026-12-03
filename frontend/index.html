@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lanchonete | Entregas</title>
+
+    <!-- Ícone da página -->
+    <link rel="icon" href="img/logo.svg" />
+
+    <!-- Arquivo CSS -->
+    <link rel="stylesheet" href="/style.css" />
+
+    <!-- Arquivos JavaScript da aplicação. -->
+    <script src="/config.js" defer></script>
+    <script src="/viacep.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Estrutura principal: imagem decorativa e painel de entregas. -->
+    <main class="frame">
+      <!-- Imagem original do combo. -->
+      <aside class="art">
+        <img
+          src="img/combo.webp"
+          alt="Hambúrguer, batatas fritas e refrigerante"
+        />
+      </aside>
+
+      <section class="panel" aria-labelledby="titulo">
+        <!-- Identidade visual da lanchonete. -->
+        <header>
+          <img src="img/logo.svg" alt="Logo da Lanchonete" />
+          <h1 id="titulo">Lanchonete</h1>
+        </header>
+
+        <div class="content">
+          <!-- Formulário com validação nativa dos campos obrigatórios. -->
+          <section aria-labelledby="novaSolicitacao">
+            <h2 id="novaSolicitacao" class="form-title">Nova solicitação</h2>
+            <form id="formPedido">
+              <div class="field">
+                <label for="pedidoId">
+                  <span aria-hidden="true">#</span>
+                  Número do pedido
+                </label>
+
+                <input
+                  id="pedidoId"
+                  name="pedidoId"
+                  inputmode="numeric"
+                  pattern="[0-9]{1,12}"
+                  maxlength="12"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="cliente">
+                  <svg><use href="#user" /></svg>
+                  Cliente
+                </label>
+
+                <input id="cliente" name="cliente" maxlength="120" required />
+              </div>
+
+              <!-- Consulta de endereço através do CEP. -->
+              <div class="field">
+                <label for="cep">
+                  <svg><use href="#pin" /></svg>
+                  CEP
+                </label>
+
+                <div class="campo-cep">
+                  <input
+                    id="cep"
+                    name="cep"
+                    inputmode="numeric"
+                    maxlength="9"
+                    placeholder="00000-000"
+                    autocomplete="postal-code"
+                  />
+
+                  <button type="button" id="buscarCep" class="botao-cep">
+                    Buscar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Endereço preenchido automaticamente ou manualmente. -->
+              <div class="field">
+                <label for="endereco">
+                  <svg><use href="#pin" /></svg>
+                  Endereço
+                </label>
+
+                <input
+                  id="endereco"
+                  name="endereco"
+                  maxlength="200"
+                  placeholder="Rua, bairro e cidade"
+                  required
+                />
+              </div>
+
+              <!-- Número da residência. -->
+              <div class="field">
+                <label for="numeroCasa">
+                  <span aria-hidden="true">Nº</span>
+                  Número da casa
+                </label>
+
+                <input
+                  id="numeroCasa"
+                  name="numeroCasa"
+                  maxlength="15"
+                  placeholder="Ex.: 150 ou S/N"
+                  required
+                />
+              </div>
+
+              <!-- Mensagens da consulta ao ViaCEP. -->
+              <p id="mensagemCep" role="status" aria-live="polite"></p>
+
+              <button class="primary" type="submit">
+                <svg><use href="#bike" /></svg>
+                Solicitar entrega
+              </button>
+            </form>
+          </section>
+
+          <!-- Mensagens de retorno acessíveis. -->
+          <p id="mensagem" role="status" aria-live="polite"></p>
+
+          <!-- Lista de pedidos e botão para recarregar os dados da transportadora. -->
+          <section class="deliveries">
+            <div class="section-title">
+              <svg aria-hidden="true"><use href="#box" /></svg>
+              <h2 id="tituloEntregas">Entregas solicitadas</h2>
+              <button id="atualizar" class="secondary" type="button">
+                <svg aria-hidden="true"><use href="#refresh" /></svg>
+                Atualizar lista
+              </button>
+            </div>
+            <!-- Tabela exigida na etapa 5. -->
+            <div
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-labelledby="tituloEntregas"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Entrega</th>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Endereço</th>
+                    <th scope="col">Situação</th>
+                  </tr>
+                </thead>
+                <tbody id="listaEntregas">
+                  <tr>
+                    <td colspan="5">
+                      Clique em Atualizar lista para consultar.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <!-- Painel de comunicação com a API. -->
+          <section class="api-panel" aria-labelledby="tituloApi">
+            <h2 id="tituloApi">Comunicação com a API</h2>
+            <details class="configuracao">
+              <summary>Endereço da transportadora</summary>
+              <p id="enderecoApi"></p>
+            </details>
+            <pre id="resultado" aria-live="polite">
+Nenhuma requisição realizada.</pre
+            >
+          </section>
+
+          <!-- Acesso à página de receitas da TheMealDB. -->
+          <a href="/receitas.html" class="botao-receitas">
+            Consultar receitas
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Biblioteca de ícones SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="user" viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 21v-3a8 8 0 0 1 16 0v3z" />
+        </symbol>
+
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z" />
+          <circle cx="12" cy="10" r="2" />
+        </symbol>
+
+        <symbol id="bike" viewBox="0 0 24 24">
+          <circle cx="5" cy="18" r="3" />
+          <circle cx="19" cy="18" r="3" />
+          <path d="M5 18l5-8h5l4 8M10 10l3 8H5m10-8-2-4h4M3 10h5V5H2v5z" />
+        </symbol>
+
+        <symbol id="box" viewBox="0 0 24 24">
+          <path
+            d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"
+          />
+        </symbol>
+
+        <symbol id="refresh" viewBox="0 0 24 24">
+          <path
+            d="M20 7a9 9 0 0 0-15-2L2 9m0-6v6h6m-4 8a9 9 0 0 0 15 2l3-4m0 6v-6h-6"
+          />
+        </symbol>
+      </defs>
+    </svg>
+  </body>
+</html>
