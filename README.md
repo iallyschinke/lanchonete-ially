@@ -1,4 +1,4 @@
-# Lanchonete — Ially e Agnelo
+# Lanchonete — Ially
 
 Frontend HTML/CSS/JS e servidor Node.js nativo. Requer Node.js 20+. Sem dependências externas.
 
